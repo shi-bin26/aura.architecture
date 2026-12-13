@@ -35,6 +35,43 @@
   border-bottom: 1px solid var(--stone-line);
 }
 
+.pd-location {
+  margin-top: 2.5rem;
+  max-width: 960px;
+}
+
+.pd-location-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pd-location-head h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.pd-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--blueprint);
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--blueprint);
+  padding-bottom: 0.2rem;
+}
+
+.pd-map {
+  width: 100%;
+  height: clamp(280px, 42vw, 440px);
+  display: block;
+  border: 0;
+  background: var(--paper-dim);
+}
+
 .pd-table {
   width: 100%;
   max-width: 640px;

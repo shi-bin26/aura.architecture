@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import projects from '../data/projects.js'
+import { getProjectMapUrls } from '../data/projects.js'
 import ProjectGallery from '../components/ProjectGallery.jsx'
 import './ProjectDetails.css'
 
@@ -32,6 +33,7 @@ export default function ProjectDetails() {
   }
 
   const related = projects.filter((p) => p.slug !== slug && p.category === project.category).slice(0, 3)
+  const mapUrls = getProjectMapUrls(project.location)
 
   return (
     <div>
@@ -46,6 +48,29 @@ export default function ProjectDetails() {
         </header>
 
         <p className="pd-statement">{project.statement}</p>
+
+        <section className="pd-location" aria-labelledby="project-location-heading">
+          <div className="pd-location-head">
+            <h2 id="project-location-heading">Location</h2>
+            <a
+              href={mapUrls.directions}
+              target="_blank"
+              rel="noreferrer"
+              className="pd-directions"
+            >
+              Get directions
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <iframe
+            className="pd-map"
+            title={`Map of ${project.name}`}
+            src={mapUrls.embed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </section>
 
         <table className="pd-table">
           <tbody>

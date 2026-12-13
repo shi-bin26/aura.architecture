@@ -81,4 +81,13 @@ const projects = [
   },
 ]
 
+export function getProjectMapUrls(location) {
+  const destination = encodeURIComponent(`${location}, India`)
+
+  return {
+    embed: `https://www.google.com/maps?q=${destination}&output=embed`,
+    directions: `https://www.google.com/maps/dir/?api=1&destination=${destination}`,
+  }
+}
+
 export default projects

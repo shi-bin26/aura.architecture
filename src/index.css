@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --paper: #faf8f4;
   --paper-dim: #f2efe8;

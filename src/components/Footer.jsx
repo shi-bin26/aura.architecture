@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom'
 import './Footer.css'
 
 export default function Footer() {
+  const studioAddress = 'Kulasekaram Thuckalay RD, Kanyakumari, Tamil Nadu 629166, India'
+  const directionsUrl =
+    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(studioAddress)}`
+
   return (
     <footer className="footer wrap">
       <hr className="rule" />
@@ -17,6 +21,15 @@ export default function Footer() {
           <Link to="/services">Services</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="footer-directions"
+          >
+            Get directions
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <div className="footer-col">

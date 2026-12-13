@@ -3,6 +3,11 @@ import './Contact.css'
 import './Page.css'
 
 export default function Contact() {
+  const studioAddress = 'Kulasekaram Thuckalay RD, Kanyakumari, Tamil Nadu 629166, India'
+  const mapDestination = encodeURIComponent(studioAddress)
+  const mapEmbed = `https://www.google.com/maps?q=${mapDestination}&output=embed`
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`
+
   return (
     <div className="wrap page">
       <header className="page-head">
@@ -20,6 +25,9 @@ export default function Contact() {
               Kanyakumari, Tamil Nadu 629166<br />
               India
             </p>
+            <a className="contact-directions" href={directionsUrl} target="_blank" rel="noreferrer">
+              Get directions <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           <div className="contact-block">
@@ -47,6 +55,17 @@ export default function Contact() {
           <ContactForm />
         </div>
       </div>
+
+      <section className="contact-map-section" aria-label="AURA studio location">
+        <iframe
+          className="contact-map"
+          title="AURA Architecture Studio location"
+          src={mapEmbed}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </section>
     </div>
   )
 }
