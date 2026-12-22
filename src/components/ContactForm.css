@@ -27,11 +27,14 @@
   background: var(--paper);
   border: 1px solid var(--stone-line);
   padding: 0.7rem 0.8rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cform input:focus,
 .cform textarea:focus {
   border-color: var(--blueprint);
+  box-shadow: 0 0 0 3px rgba(38, 65, 94, 0.1);
+  outline: none;
 }
 
 .cform-fieldset {
@@ -76,6 +79,18 @@
 .cform-done {
   max-width: 480px;
   padding: 2rem 0;
+  animation: form-confirm 0.45s cubic-bezier(.22,.61,.36,1) both;
+}
+
+@keyframes form-confirm {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .cform-done p {

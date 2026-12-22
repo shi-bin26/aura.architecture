@@ -100,6 +100,8 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.75rem 1.5rem;
+  max-width: 1120px;
+  margin-inline: auto;
 }
 
 .home-services-list {
@@ -117,6 +119,11 @@
   border-top: 1px solid var(--stone-line);
   font-family: var(--font-display);
   font-size: 1.3rem;
+  transition: color 0.25s ease, transform 0.3s ease;
+}
+
+.home-service-row:hover {
+  transform: translateX(4px);
 }
 
 .home-services-list li:last-child .home-service-row {
@@ -149,6 +156,11 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
   width: 100%;
+  transition: transform 1s cubic-bezier(.2,.65,.3,1);
+}
+
+.home-ongoing-card:hover img {
+  transform: scale(1.025);
 }
 
 .home-ongoing-card h3 {
@@ -219,6 +231,7 @@
 
   .home-featured-grid {
     grid-template-columns: 1fr;
+    max-width: 480px;
   }
 
   .home-ongoing-card {

@@ -12,13 +12,13 @@ export default function Services() {
       </header>
 
       <div className="services-list">
-        {services.map((s) => (
+        {services.map((s, index) => (
           <section
             key={s.id}
             className="service-row"
             id={s.slug}
-            data-reveal
-            style={{ '--reveal-delay': `${Math.min(services.indexOf(s) * 100, 300)}ms` }}
+            data-reveal={index % 2 === 0 ? 'left' : 'right'}
+            style={{ '--reveal-delay': `${Math.min(index * 100, 300)}ms` }}
           >
             <div className="service-image">
               <img src={s.heroImage} alt={s.name} loading="lazy" />

@@ -3,6 +3,40 @@
   color: var(--ink);
 }
 
+.pcard-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(23, 22, 15, 0.18));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.pcard-image::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 1rem;
+  border: 1px solid rgba(250, 248, 244, 0.55);
+  background-image:
+    linear-gradient(rgba(250, 248, 244, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 248, 244, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, inset 0.7s cubic-bezier(.2,.65,.3,1);
+}
+
+.pcard:hover .pcard-image::after {
+  opacity: 1;
+}
+
+.pcard:hover .pcard-image::before {
+  opacity: 0.7;
+  inset: 0.75rem;
+}
+
 .pcard-info {
   transition: transform 0.35s ease;
 }
@@ -33,6 +67,71 @@
   position: absolute;
   top: 0.8rem;
   left: 0.8rem;
+  z-index: 2;
+}
+
+.pcard-featured .pcard-image {
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 12px 30px rgba(23, 22, 15, 0.08);
+}
+
+.pcard-featured .pcard-image::after {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 22, 15, 0.22),
+    transparent 34%,
+    transparent 62%,
+    rgba(23, 22, 15, 0.38)
+  );
+}
+
+.pcard-featured .pcard-image::before {
+  opacity: 0.12;
+}
+
+.pcard-featured .pcard-image .status-badge {
+  left: auto;
+  right: 0.8rem;
+}
+
+.pcard-index {
+  position: absolute;
+  z-index: 2;
+  top: 0.9rem;
+  left: 0.9rem;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.pcard-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgba(250, 248, 244, 0.75);
+  border-radius: 50%;
+  color: var(--paper);
+  opacity: 0;
+  transform: translateY(8px) rotate(-35deg);
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(.2,.65,.3,1),
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.pcard-featured:hover .pcard-arrow {
+  opacity: 1;
+  transform: translateY(0) rotate(0);
+  color: var(--ink);
+  background: var(--paper);
 }
 
 .pcard-info {
@@ -42,6 +141,11 @@
 .pcard-name {
   font-size: 1.1rem;
   font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.pcard:hover .pcard-name {
+  color: var(--blueprint);
 }
 
 .pcard-location {
@@ -54,4 +158,21 @@
   font-size: 0.82rem;
   color: var(--ink-soft);
   margin-top: 0.15rem;
+}
+
+@media (hover: none), (max-width: 620px) {
+  .pcard-featured .pcard-image::before {
+    opacity: 0.22;
+    inset: 0.75rem;
+  }
+
+  .pcard-featured .pcard-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pcard-featured:active .pcard-arrow {
+    color: var(--ink);
+    background: var(--paper);
+  }
 }

@@ -33,8 +33,8 @@ export default function ProjectGrid({ projects }) {
         <p className="pgrid-empty">No projects in this category yet.</p>
       ) : (
         <div className="pgrid">
-          {filtered.map((p) => (
-            <ProjectCard key={p.id} project={p} />
+          {filtered.map((p, index) => (
+            <ProjectCard key={p.id} project={p} index={index} />
           ))}
         </div>
       )}

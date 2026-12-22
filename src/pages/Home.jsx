@@ -43,17 +43,21 @@ export default function Home() {
           <Link to="/projects" className="home-section-link">View all →</Link>
         </div>
         <div className="home-featured-grid">
-          {featured.map((p) => (
-            <ProjectCard key={p.id} project={p} />
+          {featured.map((p, index) => (
+            <ProjectCard key={p.id} project={p} index={index} featured />
           ))}
         </div>
       </section>
 
-      <section className="wrap home-section">
+      <section className="wrap home-section" data-reveal>
         <h2>Services</h2>
         <ul className="home-services-list">
-          {services.map((s) => (
-            <li key={s.id}>
+          {services.map((s, index) => (
+            <li
+              key={s.id}
+              data-reveal="left"
+              style={{ '--reveal-delay': `${Math.min(index * 80, 320)}ms` }}
+            >
               <Link to="/services" className="home-service-row">
                 <span>{s.name}</span>
                 <span className="home-service-arrow">→</span>
@@ -64,7 +68,7 @@ export default function Home() {
       </section>
 
       {ongoing && (
-        <section className="wrap home-section home-ongoing">
+        <section className="wrap home-section home-ongoing" data-reveal="scale">
           <span className="eyebrow">Currently building</span>
           <Link to={`/projects/${ongoing.slug}`} className="home-ongoing-card">
             <img src={ongoing.coverImage} alt={ongoing.name} loading="lazy" decoding="async" />
@@ -76,14 +80,14 @@ export default function Home() {
         </section>
       )}
 
-      <section className="wrap home-philosophy">
+      <section className="wrap home-philosophy" data-reveal>
         <h2>
           Every project starts with the site — its light, its climate, and
           what was already there before we arrived.
         </h2>
       </section>
 
-      <section className="wrap home-cta">
+      <section className="wrap home-cta" data-reveal>
         <h2>Have a project in mind?</h2>
         <Link to="/contact" className="btn">Start a Project</Link>
       </section>

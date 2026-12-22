@@ -47,9 +47,9 @@ export default function ProjectDetails() {
           <p>{project.location}, India</p>
         </header>
 
-        <p className="pd-statement">{project.statement}</p>
+        <p className="pd-statement" data-reveal>{project.statement}</p>
 
-        <section className="pd-location" aria-labelledby="project-location-heading">
+        <section className="pd-location" aria-labelledby="project-location-heading" data-reveal="scale">
           <div className="pd-location-head">
             <h2 id="project-location-heading">Location</h2>
             <a
@@ -72,7 +72,7 @@ export default function ProjectDetails() {
           />
         </section>
 
-        <table className="pd-table">
+        <table className="pd-table" data-reveal="left">
           <tbody>
             {INFO_ROWS.map(([label, key]) => (
               <tr key={key}>
@@ -84,7 +84,7 @@ export default function ProjectDetails() {
         </table>
 
         {project.interiorGallery?.length > 0 && (
-          <section className="pd-interior-section" aria-labelledby="project-interior-heading">
+          <section className="pd-interior-section" aria-labelledby="project-interior-heading" data-reveal>
             <div className="pd-interior-heading">
               <div>
                 <span className="eyebrow">Interior design · {project.interiorDesignBy}</span>
@@ -105,16 +105,22 @@ export default function ProjectDetails() {
         )}
 
         <section className="pd-gallery-section">
-          <h2>Gallery</h2>
+          <h2 data-reveal>Gallery</h2>
           <ProjectGallery images={project.gallery} projectName={project.name} />
         </section>
 
         {related.length > 0 && (
-          <section className="pd-related">
+          <section className="pd-related" data-reveal>
             <h2>Related Projects</h2>
             <div className="pd-related-list">
-              {related.map((p) => (
-                <Link key={p.id} to={`/projects/${p.slug}`} className="pd-related-item">
+              {related.map((p, index) => (
+                <Link
+                  key={p.id}
+                  to={`/projects/${p.slug}`}
+                  className="pd-related-item"
+                  data-reveal
+                  style={{ '--reveal-delay': `${Math.min(index * 90, 270)}ms` }}
+                >
                   <img src={p.coverImage} alt={p.name} loading="lazy" decoding="async" />
                   <span>{p.name}</span>
                 </Link>

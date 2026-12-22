@@ -413,7 +413,7 @@ export default function Projects() {
 
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
 
-          <div className="grid md:grid-cols-[.7fr_1.3fr] gap-8 md:gap-16 mb-9">
+          <div className="grid md:grid-cols-[.7fr_1.3fr] gap-8 md:gap-16 mb-9" data-reveal>
 
             <div>
               <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-darktext/45 mb-4">
@@ -451,6 +451,8 @@ export default function Projects() {
                 to={`/projects/${project.slug}`}
                 key={project.slug}
                 className="grid md:grid-cols-[.35fr_1.3fr_.7fr_.55fr_.65fr] gap-2 md:gap-4 py-5 md:py-6 border-b border-darktext/15 items-center group"
+                data-reveal="left"
+                style={{ '--reveal-delay': `${Math.min(index * 45, 270)}ms` }}
               >
 
                 <span className="text-xs text-darktext/40">
@@ -489,7 +491,7 @@ export default function Projects() {
       </section>
 
       {/* CLOSING CTA */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 md:py-20" data-reveal>
 
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
 
