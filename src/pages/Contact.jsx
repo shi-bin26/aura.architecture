@@ -10,12 +10,12 @@ export default function Contact() {
 
   return (
     <div className="wrap page">
-      <header className="page-head">
+      <header className="page-head" data-reveal>
         <span className="eyebrow">Contact</span>
         <h1>Let&rsquo;s discuss your project.</h1>
       </header>
 
-      <div className="contact-grid">
+      <div className="contact-grid" data-reveal>
         <div className="contact-info">
           <div className="contact-block">
             <span className="eyebrow">Studio</span>
@@ -56,7 +56,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <section className="contact-map-section" aria-label="AURA studio location">
+      <section className="contact-map-section" aria-label="AURA studio location" data-reveal>
         <iframe
           className="contact-map"
           title="AURA Architecture Studio location"

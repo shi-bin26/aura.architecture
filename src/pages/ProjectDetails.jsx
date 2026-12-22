@@ -42,7 +42,7 @@ export default function ProjectDetails() {
       </div>
 
       <div className="wrap pd-body">
-        <header className="pd-head">
+        <header className="pd-head" data-reveal>
           <h1>{project.name}</h1>
           <p>{project.location}, India</p>
         </header>

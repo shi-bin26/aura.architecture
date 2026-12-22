@@ -16,15 +16,16 @@ export default function Home() {
           alt="A courtyard residence at dusk"
           className="home-hero-image"
         />
+        <div className="home-hero-grid" aria-hidden="true" />
         <div className="home-hero-text wrap">
-          <h1>
+          <h1 data-reveal>
             We design buildings<br />around how light falls.
           </h1>
-          <p>AURA Architecture Studio — KanyaKumari, India</p>
+          <p data-reveal style={{ '--reveal-delay': '140ms' }}>AURA Architecture Studio — KanyaKumari, India</p>
         </div>
       </section>
 
-      <section className="wrap home-intro">
+      <section className="wrap home-intro" data-reveal>
         <p className="home-intro-text">
           AURA is a small studio working across residential, commercial and
           landscape architecture. We take on a limited number of projects at
@@ -34,7 +35,7 @@ export default function Home() {
         <Link to="/about" className="btn btn-outline">About the studio</Link>
       </section>
 
-      <section className="wrap home-section">
+      <section className="wrap home-section" data-reveal>
         <div className="home-section-head">
           <h2>Selected Projects</h2>
           <Link to="/projects" className="home-section-link">View all →</Link>

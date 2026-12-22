@@ -6,14 +6,20 @@ import './Page.css'
 export default function Services() {
   return (
     <div className="wrap page">
-      <header className="page-head">
+      <header className="page-head" data-reveal>
         <span className="eyebrow">What we do</span>
         <h1>Services</h1>
       </header>
 
       <div className="services-list">
         {services.map((s) => (
-          <section key={s.id} className="service-row" id={s.slug}>
+          <section
+            key={s.id}
+            className="service-row"
+            id={s.slug}
+            data-reveal
+            style={{ '--reveal-delay': `${Math.min(services.indexOf(s) * 100, 300)}ms` }}
+          >
             <div className="service-image">
               <img src={s.heroImage} alt={s.name} loading="lazy" />
             </div>

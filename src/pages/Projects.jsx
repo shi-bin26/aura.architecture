@@ -55,23 +55,9 @@ export default function Projects() {
   return (
     <div className="min-h-screen bg-bg text-ink">
       {/* INTRO SECTION */}
-      <section className="pt-16 md:pt-20">
+      <section className="pt-16 md:pt-20" data-reveal>
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
 
-          <div className="flex items-center gap-3 text-[10px] md:text-xs tracking-[0.16em] uppercase text-muted mb-10">
-            <Link
-              to="/"
-              className="hover:text-accent transition-colors"
-            >
-              Home
-            </Link>
-
-            <span>/</span>
-
-            <span className="text-ink">
-              Projects
-            </span>
-          </div>
 
           <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-20 items-end pb-12 md:pb-16 border-b border-line">
 
@@ -121,7 +107,7 @@ export default function Projects() {
       </section>
 
       {/* FEATURED PROJECT */}
-      <section className="pt-10 md:pt-14">
+      <section className="pt-10 md:pt-14" data-reveal="scale">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
 
           {projects[0] && (
@@ -170,7 +156,7 @@ export default function Projects() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
 
           {/* Portfolio heading and filters */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-7 border-b border-line">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-7 border-b border-line" data-reveal>
 
             <div>
               <p className="text-[10px] md:text-xs tracking-[0.16em] uppercase text-accent mb-3">
@@ -261,6 +247,8 @@ export default function Projects() {
                   to={`/projects/${project.slug}`}
                   key={project.slug}
                   className="group block"
+                  data-reveal
+                  style={{ '--reveal-delay': `${Math.min(index * 90, 360)}ms` }}
                 >
 
                   <div className="relative aspect-[4/3] overflow-hidden bg-line">
