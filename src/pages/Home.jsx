@@ -12,8 +12,10 @@ export default function Home() {
     <div>
       <section className="home-hero">
         <img
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000&auto=format&fit=crop"
-          alt="A courtyard residence at dusk"
+          src="/images/home/hero-interior.webp"
+          alt="Daylight entering a contemporary home interior"
+          fetchPriority="high"
+          decoding="async"
           className="home-hero-image"
         />
         <div className="home-hero-grid" aria-hidden="true" />
@@ -65,7 +67,7 @@ export default function Home() {
         <section className="wrap home-section home-ongoing">
           <span className="eyebrow">Currently building</span>
           <Link to={`/projects/${ongoing.slug}`} className="home-ongoing-card">
-            <img src={ongoing.coverImage} alt={ongoing.name} />
+            <img src={ongoing.coverImage} alt={ongoing.name} loading="lazy" decoding="async" />
             <div>
               <h3>{ongoing.name}</h3>
               <p>{ongoing.location} — {ongoing.category}, {ongoing.year}</p>

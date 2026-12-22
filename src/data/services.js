@@ -1,10 +1,11 @@
+// Store service images under public/images/services and reference them by path here.
 const services = [
   {
     id: 1,
     slug: 'architectural-design',
     name: 'Architectural Design',
     summary: 'Full architectural design from concept through construction drawings.',
-    heroImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1600&auto=format&fit=crop',
+    heroImage: '/images/services/architectural-design.webp',
     approach:
       'We start from site, light and climate before form — every design is worked out in section as much as in plan.',
     included: [
@@ -19,7 +20,7 @@ const services = [
     slug: 'interior-design',
     name: 'Interior Design',
     summary: 'Interiors resolved alongside the architecture, not applied after it.',
-    heroImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop',
+    heroImage: '/images/services/interior-design.webp',
     approach:
       'Material, joinery and lighting are planned in tandem with the shell, so the finished interior reads as one continuous idea.',
     included: [
@@ -34,7 +35,7 @@ const services = [
     slug: 'residential-design',
     name: 'Residential Design',
     summary: 'Homes designed around how a family actually lives, not a showroom brief.',
-    heroImage: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop',
+    heroImage: '/images/services/residential-design.webp',
     approach:
       'We begin with a household\u2019s daily rhythm — light in the morning, privacy in the evening — and let the plan follow.',
     included: [
@@ -49,7 +50,7 @@ const services = [
     slug: 'commercial-design',
     name: 'Commercial Design',
     summary: 'Workplaces and commercial buildings designed for daylight, flow and scale.',
-    heroImage: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1600&auto=format&fit=crop',
+    heroImage: '/images/services/commercial-design.webp',
     approach:
       'Efficient floor plates and passive daylighting come first, so the building performs before any finish is chosen.',
     included: [
@@ -64,7 +65,7 @@ const services = [
     slug: 'landscape-design',
     name: 'Landscape Design',
     summary: 'Outdoor spaces designed with the same rigor as the buildings they surround.',
-    heroImage: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1600&auto=format&fit=crop',
+    heroImage: '/images/services/landscape-design.webp',
     approach:
       'Existing trees and grade are treated as fixed givens — the landscape is planned around them, not over them.',
     included: [
@@ -79,7 +80,7 @@ const services = [
     slug: 'renovation',
     name: 'Renovation',
     summary: 'Reworking existing buildings to fit how they are used today.',
-    heroImage: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1600&auto=format&fit=crop',
+    heroImage: '/images/services/renovation.webp',
     approach:
       'We survey the existing structure carefully before proposing changes, so new work sits comfortably with the old.',
     included: [
@@ -94,7 +95,7 @@ const services = [
     slug: 'restoration',
     name: 'Restoration',
     summary: 'Careful restoration of heritage and older buildings.',
-    heroImage: 'https://images.unsplash.com/photo-1608303588026-884930af2559?q=80&w=703&auto=format&fit=crop',
+    heroImage: '/images/services/restoration.webp',
     approach:
       'Original materials and detailing are documented and matched wherever possible, with new interventions kept legible.',
     included: [
@@ -109,7 +110,7 @@ const services = [
     slug: 'project-management',
     name: 'Project Management',
     summary: 'On-site coordination from groundbreaking to handover.',
-    heroImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1600&auto=format&fit=crop',
+    heroImage: '/images/services/project-management.webp',
     approach:
       'One point of contact coordinates contractors, consultants and schedule, so the client deals with a single team.',
     included: [

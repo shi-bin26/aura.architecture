@@ -1,11 +1,11 @@
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
-  gap: 4rem;
+  gap: clamp(2.5rem, 5vw, 4rem);
 }
 
 .contact-block {
-  padding-bottom: 2rem;
+  padding-bottom: 1.5rem;
 }
 
 .contact-block p {
@@ -36,8 +36,7 @@
 }
 
 .contact-map-section {
-  margin-top: 4rem;
-  padding-bottom: 1rem;
+  margin-top: 3rem;
 }
 
 .contact-map {
@@ -51,6 +50,6 @@
 @media (max-width: 860px) {
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
   }
 }

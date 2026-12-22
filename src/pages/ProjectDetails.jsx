@@ -38,7 +38,7 @@ export default function ProjectDetails() {
   return (
     <div>
       <div className="pd-hero">
-        <img src={project.coverImage} alt={project.name} />
+        <img src={project.coverImage} alt={project.name} fetchPriority="high" decoding="async" />
       </div>
 
       <div className="wrap pd-body">
@@ -83,6 +83,27 @@ export default function ProjectDetails() {
           </tbody>
         </table>
 
+        {project.interiorGallery?.length > 0 && (
+          <section className="pd-interior-section" aria-labelledby="project-interior-heading">
+            <div className="pd-interior-heading">
+              <div>
+                <span className="eyebrow">Interior design · {project.interiorDesignBy}</span>
+                <h2 id="project-interior-heading">Interior spaces</h2>
+              </div>
+              <p>
+                Interior design developed alongside the architecture, shaped by
+                light, material and everyday use.
+              </p>
+            </div>
+            <div className="pd-interior-gallery">
+              <ProjectGallery
+                images={project.interiorGallery}
+                projectName={`${project.name} interior`}
+              />
+            </div>
+          </section>
+        )}
+
         <section className="pd-gallery-section">
           <h2>Gallery</h2>
           <ProjectGallery images={project.gallery} projectName={project.name} />
@@ -94,7 +115,7 @@ export default function ProjectDetails() {
             <div className="pd-related-list">
               {related.map((p) => (
                 <Link key={p.id} to={`/projects/${p.slug}`} className="pd-related-item">
-                  <img src={p.coverImage} alt={p.name} />
+                  <img src={p.coverImage} alt={p.name} loading="lazy" decoding="async" />
                   <span>{p.name}</span>
                 </Link>
               ))}

@@ -1,16 +1,16 @@
 .footer {
-  padding-top: 3rem;
-  padding-bottom: 2.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2rem;
 }
 
 .footer .rule {
-  margin-bottom: 3rem;
+  margin-bottom: 2.25rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 .footer-mark {
@@ -52,7 +52,7 @@
 }
 
 .footer-copy {
-  margin-top: 3rem;
+  margin-top: 2.25rem;
   font-size: 0.8rem;
   color: var(--ink-soft);
 }

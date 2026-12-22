@@ -1,7 +1,9 @@
 .home-hero {
   position: relative;
-  height: 88vh;
-  min-height: 480px;
+  height: 82vh;
+  height: 82svh;
+  min-height: 440px;
+  max-height: 820px;
   overflow: hidden;
 }
 
@@ -60,11 +62,11 @@
 }
 
 .home-intro {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-top: clamp(3rem, 6vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 4rem);
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 3rem;
+  gap: clamp(2rem, 4vw, 3rem);
   align-items: end;
   border-bottom: 1px solid var(--stone-line);
 }
@@ -77,8 +79,8 @@
 }
 
 .home-section {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-top: clamp(3rem, 6vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 4rem);
   border-bottom: 1px solid var(--stone-line);
 }
 
@@ -86,7 +88,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 
 .home-section-link {
@@ -97,7 +99,7 @@
 .home-featured-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem 1.5rem;
+  gap: 1.75rem 1.5rem;
 }
 
 .home-services-list {
@@ -139,7 +141,7 @@
 .home-ongoing-card {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
-  gap: 2rem;
+  gap: clamp(1.5rem, 3vw, 2rem);
   align-items: center;
 }
 
@@ -160,8 +162,8 @@
 }
 
 .home-philosophy {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding-top: clamp(3.5rem, 7vw, 5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5rem);
   border-bottom: 1px solid var(--stone-line);
 }
 
@@ -173,8 +175,8 @@
 }
 
 .home-cta {
-  padding-top: 5rem;
-  padding-bottom: 6rem;
+  padding-top: clamp(3rem, 6vw, 4rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5rem);
   text-align: left;
 }
 
@@ -196,7 +198,30 @@
 }
 
 @media (max-width: 620px) {
+  .home-hero {
+    height: 76vh;
+    height: 76svh;
+    min-height: 420px;
+  }
+
+  .home-hero-text {
+    bottom: 2rem;
+  }
+
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .home-intro-text {
+    font-size: 1.3rem;
+  }
+
   .home-featured-grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-ongoing-card {
+    gap: 1.25rem;
   }
 }

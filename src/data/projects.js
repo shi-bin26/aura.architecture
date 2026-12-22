@@ -1,6 +1,6 @@
-// Add a new project by pushing an object into this array.
-// The Projects listing and the /projects/:slug detail page both
-// read from here — no new React page or route is needed per project.
+// Add project images under public/images/projects and use root-relative paths.
+// Add a project object here; listings and project detail pages read from this array.
+// Keep coverImage, gallery and interiorGallery together for each project.
 
 const projects = [
   {
@@ -21,12 +21,14 @@ const projects = [
     statement:
       'A contemporary residence organized around a central courtyard, drawing daylight and cross-ventilation into every room while keeping the street elevation quiet and private.',
 
-    coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop',
+    coverImage: '/images/projects/courtyard-residence-exterior.webp',
     gallery: [
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=1200&auto=format&fit=crop',
+      '/images/projects/courtyard-residence-exterior.webp',
+      '/images/projects/courtyard-residence-courtyard.webp',
+    ],
+    interiorGallery: [
+      '/images/projects/courtyard-residence-interior-01.webp',
+      '/images/projects/courtyard-residence-interior-02.webp',
     ],
   },
   {
@@ -47,11 +49,13 @@ const projects = [
     statement:
       'A low-rise commercial campus that steps back from the waterfront in shaded terraces, giving every floor plate a view without overheating the workspace below.',
 
-    coverImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop',
+    coverImage: '/images/projects/harbor-view-offices-cover.webp',
     gallery: [
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1200&auto=format&fit=crop',
+      '/images/projects/harbor-view-offices-cover.webp',
+      '/images/projects/harbor-view-offices-exterior.webp',
+    ],
+    interiorGallery: [
+      '/images/projects/harbor-view-offices-interior.webp',
     ],
   },
   {
@@ -72,11 +76,11 @@ const projects = [
     statement:
       'A landscape masterplan that keeps an existing palm grove intact, threading walking paths and a stepped water channel between the mature trees.',
 
-    coverImage: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=1600&auto=format&fit=crop',
+    coverImage: '/images/projects/palm-grove-landscape-cover.webp',
     gallery: [
-      'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop',
+      '/images/projects/palm-grove-landscape-cover.webp',
+      '/images/projects/palm-grove-view-02.webp',
+      '/images/projects/palm-grove-view-03.webp',
     ],
   },
 ]
